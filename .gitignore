@@ -1,0 +1,32 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+.turbo/
+.cache/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build artifacts
+coverage/
+.vercel/
+
+# Misc
+*.swp
+*.swo
