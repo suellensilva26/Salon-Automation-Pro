@@ -116,7 +116,10 @@ html, body, :root {
 }
 
 body {
-  @apply bg-backgroundPremium text-grayElegant antialiased;
+  background: var(--color-backgroundPremium);
+  color: var(--color-grayElegant);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Utilitários de ícones */
@@ -127,42 +130,94 @@ body {
 .icon-xl { width: 48px; height: 48px; display: inline-block; }
 
 /* Tipografia utilitária baseada na escala proposta */
-@layer utilities {
-  .type-h1 {
-    @apply font-serif text-[28px] md:text-[40px] font-bold leading-tight tracking-[-0.5px] text-[#1A1A1A];
-  }
-  .type-h2 {
-    @apply font-sans text-[24px] md:text-[32px] font-semibold leading-snug tracking-[-0.25px] text-[#2C2C2C];
-  }
-  .type-h3 {
-    @apply font-sans text-[20px] md:text-[24px] font-semibold leading-relaxed text-grayElegant;
-  }
-  .type-body-lg {
-    @apply font-sans text-[16px] font-medium leading-[1.6] tracking-[0.3px] text-grayElegant;
-  }
-  .type-body {
-    @apply font-sans text-[14px] font-normal leading-[1.5] tracking-[0.2px] text-[#666666];
-  }
-  .type-small {
-    @apply font-sans text-[12px] font-medium leading-[1.4] tracking-[0.4px] text-[#999999];
-    text-transform: none;
-  }
-  .type-micro {
-    @apply font-sans text-[11px] font-semibold leading-[1.3] text-[#AAAAAA];
-  }
-  .type-h4 {
-    @apply font-sans text-[18px] md:text-[20px] font-semibold leading-[1.4] text-grayElegant;
-  }
-  .type-h5 {
-    @apply font-sans text-[16px] md:text-[18px] font-medium leading-[1.4] text-grayElegant;
-  }
-  .type-h6 {
-    @apply font-sans text-[14px] md:text-[16px] font-medium leading-[1.4] text-grayElegant;
-  }
-  .type-label {
-    @apply font-sans text-[12px] font-medium leading-[1.4] text-[#666666];
-  }
-  .type-helper {
-    @apply font-sans text-[12px] font-normal leading-[1.4] text-[#999999];
-  }
+/* Tipografia utilitária sem Tailwind @apply para evitar erros de build */
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #1A1A1A;
+}
+.type-h2 {
+  font-family: var(--font-secondary);
+  font-weight: 600;
+  font-size: clamp(24px, 4vw, 32px);
+  line-height: 1.3;
+  letter-spacing: -0.25px;
+  color: #2C2C2C;
+}
+.type-h3 {
+  font-family: var(--font-secondary);
+  font-weight: 600;
+  font-size: clamp(20px, 3vw, 24px);
+  line-height: 1.4;
+  color: var(--color-grayElegant);
+}
+.type-body-lg {
+  font-family: var(--font-secondary);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  color: var(--color-grayElegant);
+}
+.type-body {
+  font-family: var(--font-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+  color: #666666;
+}
+.type-small {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+  color: #999999;
+  text-transform: none;
+}
+.type-micro {
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #AAAAAA;
+}
+.type-h4 {
+  font-family: var(--font-secondary);
+  font-weight: 600;
+  font-size: clamp(18px, 3vw, 20px);
+  line-height: 1.4;
+  color: var(--color-grayElegant);
+}
+.type-h5 {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: clamp(16px, 2.5vw, 18px);
+  line-height: 1.4;
+  color: var(--color-grayElegant);
+}
+.type-h6 {
+  font-family: var(--font-secondary);
+  font-weight: 500;
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.4;
+  color: var(--color-grayElegant);
+}
+.type-label {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #666666;
+}
+.type-helper {
+  font-family: var(--font-secondary);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #999999;
 }
